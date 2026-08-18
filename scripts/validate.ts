@@ -91,8 +91,19 @@ check(
 if (shallow) {
   console.log('  ⏭️  E1.5: skipped (shallow repository, see E1.4)');
 } else {
-  const revList = git('rev-list --reverse HEAD');
-  const commits = revList ? revList.split('\n').filter(Boolean) : [];
+  // Only the student's own commits count. The template baseline already
+  // contains IncidentFeed.tsx, so comparing against full history would make
+  // this check unpassable. Prefer the branch range (work vs main, which is how
+  // the assignment is submitted); fall back to dropping the root commit.
+  const baseRef = ['origin/main', 'main'].find((r) => git(`rev-parse --verify --quiet ${r}`));
+  const ranged = baseRef ? git(`rev-list --reverse ${baseRef}..HEAD`) : null;
+  let commits = ranged ? ranged.split('\n').filter(Boolean) : [];
+  if (commits.length === 0) {
+    const all = git('rev-list --reverse HEAD');
+    const rootOut = git('rev-list --max-parents=0 HEAD');
+    const roots = rootOut ? rootOut.split('\n').filter(Boolean) : [];
+    commits = (all ? all.split('\n').filter(Boolean) : []).filter((c) => !roots.includes(c));
+  }
   const indexOfFirstTouching = (path: string): number => {
     for (let i = 0; i < commits.length; i++) {
       const files = git(`show --name-only --format= ${commits[i]}`);
@@ -104,9 +115,9 @@ if (shallow) {
   const featureIdx = indexOfFirstTouching('src/components/IncidentFeed.tsx');
   check(
     'E1.5',
-    specIdx !== -1 && featureIdx !== -1 && specIdx < featureIdx,
+    specIdx !== -1 && (featureIdx === -1 || specIdx < featureIdx),
     'the spec was committed before the feature code (spec-first workflow)',
-    `Commit ${specDir}/spec.md before editing src/components/IncidentFeed.tsx — spec-driven development means the spec lands first.`
+    `Commit ${specDir}/spec.md in its own commit before you touch src/components/IncidentFeed.tsx — spec-driven development means the spec lands first. Only commits on your working branch count, not the template baseline.`
   );
 }
 

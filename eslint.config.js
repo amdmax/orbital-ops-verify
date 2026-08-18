@@ -1,4 +1,6 @@
-// Locked file: the grading contract. Fix the code, not the config.
+// Unlike the rest of the grading contract, this file is yours to extend.
+// Exercise 3 has you add eslint-plugin-jsx-a11y here. Add rules; do not weaken
+// or remove the ones already present (E3.1 checks that they survive).
 import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 import reactHooks from 'eslint-plugin-react-hooks';

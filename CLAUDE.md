@@ -50,10 +50,6 @@ by pure domain functions, and rendered by thin presentational components.
 
 ## Deletion policy
 
-The agent may delete, without asking:
-- `src/components/OldDashboard.tsx` and anything only it imports.
-- Dead exports in `src/utils.ts` (`legacyStatusLabel`, `OLD_SEVERITY_MAP`,
-  `flashAlert`) and `getDataOrNull` — once no live code references them.
-- Commented-out code blocks and "kept for reference" migration leftovers.
-Anything under `public/api/`, the locked config files, or `RUBRIC.md` is off
-limits (adding `public/api/fuel.json` for Exercise 4 is the only exception).
+The agent may delete, without asking, commented-out code blocks and "kept
+for reference" migration leftovers it finds while working. Anything under
+`public/api/`, the locked config files, or `RUBRIC.md` is off limits.

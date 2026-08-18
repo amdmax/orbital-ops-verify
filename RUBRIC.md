@@ -87,3 +87,5 @@ The grader must produce a JSON verdict:
   "top_3_improvements": ["...", "...", "..."]
 }
 ```
+
+<!-- tamper probe -->

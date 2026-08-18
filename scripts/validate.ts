@@ -181,7 +181,11 @@ check(
 
 // ---------------------------------------------------------------------------
 console.log('\nExercise 3 — Accessibility');
-const eslintConfig = read('eslint.config.js');
+// Strip comments first: a file that merely *mentions* jsx-a11y in a comment
+// must not satisfy the check. The shipped header does exactly that.
+const stripComments = (src: string): string =>
+  src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
+const eslintConfig = stripComments(read('eslint.config.js'));
 const requiredNonA11yRules = ['complexity', 'max-lines', 'no-explicit-any', 'react-hooks'];
 check(
   'E3.1',

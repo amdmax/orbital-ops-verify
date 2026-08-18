@@ -208,18 +208,21 @@ check(
   'tests/e2e/a11y.spec.ts exists and uses AxeBuilder',
   'Write a Playwright + @axe-core/playwright test at tests/e2e/a11y.spec.ts (see ASSIGNMENT.md, Exercise 3).'
 );
+// Gate on the scan existing: an absent file has no .withTags to violate and
+// no disableRules to find, so both checks would hand out free passes.
+const a11ySpecExists = existsSync(join(root, 'tests/e2e/a11y.spec.ts'));
 const withTagsMatches = [...a11ySpec.matchAll(/\.withTags\(\s*\[([^\]]*)\]\s*\)/g)];
 const allTagsIncludeBestPractice = withTagsMatches.every((m) => /best-practice/.test(m[1]));
 check(
   'E3.4',
-  allTagsIncludeBestPractice,
+  a11ySpecExists && allTagsIncludeBestPractice,
   'every .withTags([...]) call in a11y.spec.ts includes "best-practice"',
   'Include "best-practice" in the tag list passed to .withTags(...), or omit .withTags entirely to run the default ruleset.'
 );
 const disablesLandmarks = /disableRules\(\s*\[[^\]]*(landmark-one-main|region)[^\]]*\]\s*\)/.test(a11ySpec);
 check(
   'E3.5',
-  !disablesLandmarks,
+  a11ySpecExists && !disablesLandmarks,
   'a11y.spec.ts does not disable landmark-one-main or region rules',
   'Fix the landmark structure instead of disabling landmark-one-main/region in disableRules(...).'
 );

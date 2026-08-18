@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, cleanup } from '@testing-library/react';
 import App from '../App';
 import Dashboard from './Dashboard';
 
@@ -60,7 +60,13 @@ function stubOkFetch(): void {
   );
 }
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  // Unmount first: the dashboard polls on an interval, and a component left
+  // mounted keeps that timer alive past jsdom teardown, which surfaces as an
+  // unhandled "window is not defined" and fails the run at random.
+  cleanup();
+  vi.unstubAllGlobals();
+});
 
 describe('App integration (data loaded)', () => {
   it('renders the station header, tiles, alert banner, and every panel', async () => {

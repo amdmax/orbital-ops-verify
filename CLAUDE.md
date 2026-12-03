@@ -1,7 +1,6 @@
 # Orbital Ops
 
 React + TypeScript dashboard for the ISS Kruger-60 mission control.
-The app works; the assignment is to make the code match the quality of the UI.
 
 ## Commands
 
@@ -39,13 +38,10 @@ by pure domain functions, and rendered by thin presentational components.
 
 - Naming: components `PascalCase.tsx`, hooks `useXxx.ts`, domain/format modules
   `lowerCamel.ts`, tests `*.test.ts(x)` colocated with their subject.
-- Type-only imports use `import type` (`verbatimModuleSyntax` is on).
-- No `any`, anywhere. Narrow `catch` errors from `unknown`.
+- Narrow `catch` errors from `unknown`.
 - Domain functions take plain data and return plain data — never touch the DOM,
   React state, or the network. If it has a branch, it belongs in `src/domain/`
   with a test, not inline in a component.
-- Components stay under 80 lines per function and complexity 10; push logic down
-  rather than growing a component.
 - One source of truth for constants: import from `src/config.ts`.
 
 ## Deletion policy
